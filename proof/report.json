@@ -1,0 +1,182 @@
+{
+  "knowledge/distributed.md": {
+    "objectId": "sha256-49ed0ee1db39036d806d67be96e12f8ac920c4b9fd682fb10a53ccebd638fc62",
+    "slots": 3,
+    "scenarios": {
+      "any": {
+        "verdict": "fragile",
+        "minimumSlots": 5,
+        "finish": [
+          "R",
+          "A",
+          "a",
+          "B",
+          "b",
+          "C",
+          "c"
+        ],
+        "stall": [
+          "R",
+          "A",
+          "B"
+        ],
+        "waiting": {
+          "held": [
+            "R",
+            "A",
+            "B"
+          ],
+          "ready": [
+            "C",
+            "a",
+            "b"
+          ]
+        }
+      },
+      "fifo": {
+        "verdict": "blocked",
+        "minimumSlots": 5,
+        "finish": null,
+        "stall": [
+          "R",
+          "A",
+          "B"
+        ],
+        "waiting": {
+          "held": [
+            "R",
+            "A",
+            "B"
+          ],
+          "ready": [
+            "C",
+            "a",
+            "b"
+          ]
+        }
+      },
+      "child-first": {
+        "verdict": "safe",
+        "minimumSlots": 3,
+        "finish": [
+          "R",
+          "A",
+          "a",
+          "B",
+          "b",
+          "C",
+          "c"
+        ],
+        "stall": null
+      }
+    }
+  },
+  "knowledge/pair.md": {
+    "objectId": "sha256-9ccb9c46b89ac94b9ffbaa65e0fda78e798bc5d745e3053b93911be4ab3701c6",
+    "slots": 2,
+    "scenarios": {
+      "any": {
+        "verdict": "fragile",
+        "minimumSlots": 3,
+        "finish": [
+          "A",
+          "a",
+          "B",
+          "b"
+        ],
+        "stall": [
+          "A",
+          "B"
+        ],
+        "waiting": {
+          "held": [
+            "A",
+            "B"
+          ],
+          "ready": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "fifo": {
+        "verdict": "blocked",
+        "minimumSlots": 3,
+        "finish": null,
+        "stall": [
+          "A",
+          "B"
+        ],
+        "waiting": {
+          "held": [
+            "A",
+            "B"
+          ],
+          "ready": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "child-first": {
+        "verdict": "safe",
+        "minimumSlots": 2,
+        "finish": [
+          "A",
+          "a",
+          "B",
+          "b"
+        ],
+        "stall": null
+      }
+    }
+  },
+  "knowledge/concentrated.md": {
+    "objectId": "sha256-befd5d569aeabaf1b3936519655d1ac7bc728a9025de671241497661ab5428f0",
+    "slots": 3,
+    "scenarios": {
+      "any": {
+        "verdict": "safe",
+        "minimumSlots": 3,
+        "finish": [
+          "R",
+          "A",
+          "B",
+          "C",
+          "a",
+          "b",
+          "c"
+        ],
+        "stall": null
+      },
+      "fifo": {
+        "verdict": "safe",
+        "minimumSlots": 3,
+        "finish": [
+          "R",
+          "A",
+          "B",
+          "C",
+          "a",
+          "b",
+          "c"
+        ],
+        "stall": null
+      },
+      "child-first": {
+        "verdict": "safe",
+        "minimumSlots": 3,
+        "finish": [
+          "R",
+          "A",
+          "a",
+          "b",
+          "c",
+          "B",
+          "C"
+        ],
+        "stall": null
+      }
+    }
+  }
+}

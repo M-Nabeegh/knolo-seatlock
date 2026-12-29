@@ -1,0 +1,8 @@
+{
+  "slots": 2,
+  "policy": "any",
+  "roots": [
+    { "id": "A", "children": [{ "id": "a" }] },
+    { "id": "B", "children": [{ "id": "b" }] }
+  ]
+}

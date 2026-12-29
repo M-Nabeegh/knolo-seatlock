@@ -1,0 +1,29 @@
+[
+  {
+    "imageId": "seatlock",
+    "objectId": "sha256-49ed0ee1db39036d806d67be96e12f8ac920c4b9fd682fb10a53ccebd638fc62",
+    "kind": "chunk",
+    "content": "source: knowledge/distributed.md\nlocator: lines 1-11\n\n# Nested worker starvation example | Three delegating branches\n\nMoving b to B and c to C changes who waits. At three slots R, A, B\ncan fill the pool. Even four slots can stall on R, A, B, C. Five\nguarantee completion under arbitrary dispatch. At three, try\nR, A, a, B, b, C, c. Finishing each branch releases its parent slot.\n\n```json\n{\"slots\":3,\"policy\":\"any\",\"roots\":[{\"id\":\"R\",\"children\":[{\"id\":\"A\",\"children\":[{\"id\":\"a\"}]},{\"id\":\"B\",\"children\":[{\"id\":\"b\"}]},{\"id\":\"C\",\"children\":[{\"id\":\"c\"}]}]}]}\n```",
+    "start": 0,
+    "end": 558,
+    "stateRoot": "sha256-44a36bde246af655edf48a9c1eb9d8ed64af4f1b20821fe228d55bf0d138b5b1"
+  },
+  {
+    "imageId": "seatlock",
+    "objectId": "sha256-9ccb9c46b89ac94b9ffbaa65e0fda78e798bc5d745e3053b93911be4ab3701c6",
+    "kind": "chunk",
+    "content": "source: knowledge/pair.md\nlocator: lines 1-12\n\n# Nested worker starvation example | Two reviewers\n\nTwo reviewers each need a checker. At two slots, A then B leaves both\ncheckers queued and no free slot. A, a, B, b finishes at the same capacity.\nFIFO stalls because B was already waiting. Giving children priority lets\na finish before B starts. If dispatch order is unknown, reserve three slots\nfor this forest to guarantee completion.\n\n```json\n{\"slots\":2,\"policy\":\"any\",\"roots\":[{\"id\":\"A\",\"children\":[{\"id\":\"a\"}]},{\"id\":\"B\",\"children\":[{\"id\":\"b\"}]}]}\n```",
+    "start": 0,
+    "end": 554,
+    "stateRoot": "sha256-44a36bde246af655edf48a9c1eb9d8ed64af4f1b20821fe228d55bf0d138b5b1"
+  },
+  {
+    "imageId": "seatlock",
+    "objectId": "sha256-befd5d569aeabaf1b3936519655d1ac7bc728a9025de671241497661ab5428f0",
+    "kind": "chunk",
+    "content": "source: knowledge/concentrated.md\nlocator: lines 1-11\n\n# Nested worker starvation example | One delegating branch\n\nCompare with three delegating branches. Both plans have seven jobs,\nlevel widths 1, 3, 3 and depth three counting the root. Here B and C\ndo the work themselves. Only R and A can hold slots across dispatches.\nThree slots guarantee progress even when A starts immediately after R.\n\n```json\n{\"slots\":3,\"policy\":\"any\",\"roots\":[{\"id\":\"R\",\"children\":[{\"id\":\"A\",\"children\":[{\"id\":\"a\"},{\"id\":\"b\"},{\"id\":\"c\"}]},{\"id\":\"B\"},{\"id\":\"C\"}]}]}\n```",
+    "start": 0,
+    "end": 546,
+    "stateRoot": "sha256-44a36bde246af655edf48a9c1eb9d8ed64af4f1b20821fe228d55bf0d138b5b1"
+  }
+]

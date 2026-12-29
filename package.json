@@ -1,0 +1,25 @@
+{
+  "name": "seatlock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay worker starvation in small nested agent plans using a pinned Knolo decision guide.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node render.mjs --check && node --test solver.test.mjs",
+    "viewer": "node render.mjs",
+    "build": "node scripts/seatlock.mjs build",
+    "demo": "node scripts/seatlock.mjs demo",
+    "verify": "node scripts/seatlock.mjs verify",
+    "test:proof": "node --test scripts/proof.test.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.7",
+    "@knolo/mcp": "0.2.4"
+  }
+}

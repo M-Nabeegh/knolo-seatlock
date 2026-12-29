@@ -1,0 +1,14 @@
+{
+  "agents": ["seatlock"],
+  "agentId": "seatlock",
+  "sessionId": "public-example",
+  "autoRebuild": false,
+  "output": "./.seatlock-box",
+  "grokHome": "./.seatlock-empty",
+  "scopes": {
+    "files": { "roots": ["./knowledge"] },
+    "skills": { "roots": [] },
+    "memory": { "roots": [] },
+    "transcripts": { "roots": [] }
+  }
+}
