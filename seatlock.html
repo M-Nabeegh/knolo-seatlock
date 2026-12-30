@@ -20,6 +20,32 @@ h2,label,.label{margin-bottom:8px}
 .offline::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#20835c;margin-right:8px}
 .intro{margin:8px 0 22px;font-size:18px;color:var(--muted)}
 .settings{display:grid;grid-template-columns:1.35fr 1fr 160px;gap:16px}
+.custom-panel{margin:20px 0;border:1px solid var(--line);border-radius:16px;background:white;padding:18px 20px;box-shadow:0 8px 20px #17352a08}
+.custom-panel h2{margin-bottom:6px}
+.custom-panel>summary{cursor:pointer;list-style:none}
+.summary-title{display:inline-block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.custom-panel>summary::-webkit-details-marker{display:none}
+.custom-panel>summary::after{content:"+";float:right;color:var(--muted);font:700 20px/1 system-ui}
+.custom-panel[open]>summary{margin-bottom:14px}
+.custom-panel[open]>summary::after{content:"−"}
+.custom-help,.custom-rules{color:var(--muted);font-size:14px;max-width:78ch}
+.custom-help{margin-bottom:14px}
+.custom-rules{margin-top:10px}
+#customPlan{display:block;width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fbfcfb}
+#customPlan[aria-invalid=true]{border-color:#b7352b;background:#fff7f5}
+.custom-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#customStatus{flex:1 1 260px;min-height:24px;color:var(--muted);font-size:14px}
+#customStatus.invalid{color:#922e21;font-weight:600}
+#customStatus.success{color:#16533c}
+#customComparison{margin-top:16px;overflow-x:auto}
+#customComparison[hidden]{display:none}
+#customComparison table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+#customComparison caption{text-align:left;font-weight:700;margin-bottom:7px;color:var(--ink)}
+#customComparison th,#customComparison td{text-align:left;border-top:1px solid var(--line);padding:7px 8px}
+#customComparison th{font:700 12px/1.4 monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#customComparison .safe{color:#16533c;font-weight:700}
+#customComparison .fragile{color:#774100;font-weight:700}
+#customComparison .blocked{color:#922e21;font-weight:700}
 button,select,.stepper{font:600 15px system-ui,sans-serif;color:inherit;border:1px solid var(--line);border-radius:10px;background:white;min-height:44px}
 button,select{cursor:pointer;padding:0 13px}
 button:hover:enabled,select:hover{border-color:#20816a;background:#e4f7f1}
@@ -27,6 +53,7 @@ button:hover:enabled,select:hover{border-color:#20816a;background:#e4f7f1}
 button:disabled{cursor:default;opacity:.42}
 select{width:100%}
 .stepper{justify-content:space-between;gap:0;overflow:hidden}
+.stepper output{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .stepper button{border:none;border-radius:0;min-height:42px;width:44px;font-size:20px}
 .stepper button:focus-visible{outline-offset:-4px}
 .summary{margin:20px 0;display:flex;gap:12px;align-items:center}
@@ -47,20 +74,32 @@ select{width:100%}
 #graph .pending text{fill:currentColor}
 #graph path{stroke:#6d859d;stroke-width:2;fill:none}
 #graph rect{fill:currentColor}
+#graph[hidden]{display:none}
 #graph .pending rect{fill:#25354a;stroke:currentColor;stroke-dasharray:4 3}
 #graph .latest rect{stroke:white;stroke-width:3}
+#graphFallback{color:#d4e1ef;font-size:14px;overflow-wrap:anywhere}
+#graphFallback[hidden]{display:none}
+#graphFallback p{margin:0 0 8px;color:#d4e1ef;font-weight:700}
+#dependencyTree,#dependencyTree ul{margin:0;padding-left:20px}
+#dependencyTree{list-style:none;padding-left:0}
+#dependencyTree li{padding:2px 0;color:#b2bece}
+#dependencyTree li.ready{color:var(--aqua)}
+#dependencyTree li.held{color:var(--gold)}
+#dependencyTree li.done{color:var(--mint)}
 #slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr));gap:8px;margin-bottom:20px}
 .slot{padding:10px 12px;border:1px dashed #738498;border-radius:10px;color:#c3d0dc;font:600 14px monospace}
 .slot.held{background:#3c3531;color:var(--gold);border:1px solid #a57f49}
-.slot strong{display:block;font:700 18px system-ui;margin-top:4px}
+.slot strong{display:block;font:700 18px system-ui;margin-top:4px;overflow-wrap:anywhere}
 .queue{gap:8px;min-height:34px;flex-wrap:wrap;color:#bccbda}
-.queue span{background:var(--aqua);color:var(--ink);border-radius:8px;min-width:34px;text-align:center;font:bold 18px/34px monospace}
-#caption{color:#e6edf4;font-size:15px;margin-top:14px;min-height:44px}
+.queue span{background:var(--aqua);color:var(--ink);border-radius:8px;min-width:34px;max-width:100%;padding:0 8px;text-align:center;font:bold 18px/34px monospace;overflow-wrap:anywhere;word-break:break-word}
+#caption{color:#e6edf4;font-size:15px;margin-top:14px;min-height:44px;overflow-wrap:anywhere}
+.trace-output{color:#50616a;font:600 14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 0;overflow-wrap:anywhere;word-break:break-word}
 .choices{gap:4px;background:#eef2f3;border-radius:12px;padding:4px}
 .choices button{min-height:38px;background:transparent;border:1px solid transparent}
 .choices button[aria-pressed=true]{background:var(--ink);color:white}
 .meter{margin:16px 0;gap:6px}
-.meter button{flex:1;min-width:0;padding:0;background:#f4f6f8;font:700 17px monospace}
+#rail{overflow-x:auto;justify-content:flex-start}
+.meter button{flex:1 0 42px;min-width:42px;padding:0;background:#f4f6f8;font:700 17px monospace}
 .meter button.past{background:#c4f4e6;border-color:#8bd9c5}
 .meter button[aria-current=step]{background:#174d68;color:white;border-color:#174d68}
 .meter button[aria-current=step]:last-child.stall{background:var(--gold);color:var(--ink);border-color:#eaa845}
@@ -76,6 +115,10 @@ footer{border-top:1px solid var(--line);padding:16px 4px;color:var(--muted);font
 main{margin:16px auto}
 h1{font-size:30px}
 .intro{font-size:16px;margin-bottom:14px}
+.custom-panel{padding:14px}
+.custom-actions button{flex:1 1 180px}
+#customComparison table{min-width:0;table-layout:fixed}
+#customComparison th,#customComparison td{padding:7px 4px;overflow-wrap:anywhere}
 .settings{grid-template-columns:minmax(0,1fr) 128px;gap:10px}
 .settings div:first-child{grid-column:1/-1}
 .summary{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px;margin:14px 0}
@@ -118,6 +161,7 @@ button,select{padding:0 8px;font-size:14px}
     <option>Two independent parents</option>
     <option>Levels 1/3/3 · concentrated</option>
     <option>Levels 1/3/3 · distributed</option>
+    <option value="custom">Custom pasted plan</option>
   </select></div>
   <div><label for="policy">Queue policy</label><select id="policy">
     <option value="any">Any ready job</option>
@@ -130,6 +174,25 @@ button,select{padding:0 8px;font-size:14px}
     <button id="plus" aria-label="Add a worker slot">+</button>
   </div></div>
 </section>
+<details class="custom-panel" id="customEditor">
+  <summary><span id="custom-heading" class="summary-title" role="heading" aria-level="2">Analyze a local plan</span></summary>
+  <p id="custom-help" class="custom-help">Paste one plan JSON object compatible with <code>plan.mjs</code>. It is parsed and calculated in this page only: nothing is uploaded, executed as code, or saved.</p>
+  <label for="customPlan">Plan JSON</label>
+  <textarea id="customPlan" rows="7" spellcheck="false" autocomplete="off" aria-describedby="custom-help custom-rules" placeholder='{"slots":2,"policy":"any","roots":[{"id":"A","children":[{"id":"a"}]}]}'></textarea>
+  <div class="custom-actions">
+    <button id="analyzeCustom" type="button">Analyze pasted plan</button>
+    <button id="loadPreset" type="button">Load selected preset</button>
+    <span id="customStatus" role="status" aria-live="polite"></span>
+  </div>
+  <p id="custom-rules" class="custom-rules">Strict input: UTF-8 JSON up to 16 KiB, unique keys, 1–12 nested jobs, unique IDs matching <code>[A-Za-z][A-Za-z0-9_-]{0,23}</code>, a positive safe-integer <code>slots</code>, and policy <code>any</code>, <code>fifo</code> or <code>child-first</code>. Custom plans supply their own slots and policy.</p>
+  <div id="customComparison" hidden>
+    <table>
+      <caption>Policy comparison for this plan</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Result</th><th scope="col">Guarantee</th></tr></thead>
+      <tbody id="customComparisonBody"></tbody>
+    </table>
+  </div>
+</details>
 <div class="summary" role="status">
   <strong id="verdict"></strong><span id="why"></span><span id="minimum"></span>
 </div>
@@ -138,6 +201,10 @@ button,select{padding:0 8px;font-size:14px}
     <div class="plan">
       <h2>Job dependencies</h2>
       <svg id="graph" viewBox="0 0 340 180" role="img"></svg>
+      <div id="graphFallback" hidden>
+        <p>Dependency list for this custom plan</p>
+        <ul id="dependencyTree"></ul>
+      </div>
       <div class="key"><span class="held">Held</span><span class="ready">Ready</span><span class="done">Done</span><span class="pending">Pending</span></div>
     </div>
     <div class="pool">
@@ -160,6 +227,7 @@ button,select{padding:0 8px;font-size:14px}
       <button id="next">Next →</button>
       <button id="reset">Reset</button>
     </div>
+    <p id="traceOutput" class="trace-output" aria-live="polite"></p>
   </div>
 </section>
 <div class="details">
@@ -345,19 +413,145 @@ const verdicts = {
   fragile: "Some orders finish. Others stall.",
   blocked: "Every allowed order stalls."
 };
+const MAX_BYTES = 16 * 1024;
+const MAX_VISIBLE_SLOTS = 12;
+const presetSlots = [2, 3, 3];
 let input, result, frames, trace, step, timer;
+let mode = "preset";
+let lastPresetIndex = 0;
+let customInput = null;
 
-function configure(slots) {
-  input = { slots, roots: plans[el("example").selectedIndex], policy: el("policy").value };
+function countJobs(roots) {
+  return roots.reduce((total, node) => total + 1 + countJobs(node.children || []), 0);
+}
+
+function rejectDuplicateKeys(json) {
+  const scopes = [];
+  const tokens = /[{}]|("(?:[^"\\]|\\.)*")(\s*:)?/g;
+  for (const [token, quoted, colon] of json.matchAll(tokens)) {
+    if (token === "{") {
+      scopes.push(new Set());
+    } else if (token === "}") {
+      scopes.pop();
+    } else if (colon && scopes.length) {
+      const key = JSON.parse(quoted);
+      const keys = scopes.at(-1);
+      if (keys.has(key)) throw new TypeError(`Duplicate key in plan: ${key}`);
+      keys.add(key);
+    }
+  }
+}
+
+function parseCustomPlan(text) {
+  if (new TextEncoder().encode(text).byteLength > MAX_BYTES) {
+    throw new RangeError("Plan JSON must be at most 16384 UTF-8 bytes");
+  }
+  if (!text.trim()) throw new SyntaxError("Paste a JSON plan first");
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new SyntaxError("Enter one valid JSON object");
+  }
+  rejectDuplicateKeys(text);
+  compile(value);
+  const normalize = node => ({
+    id: node.id,
+    children: Object.hasOwn(node, "children") ? node.children.map(normalize) : []
+  });
+  return { slots: value.slots, policy: value.policy, roots: value.roots.map(normalize) };
+}
+
+function setCustomStatus(message, kind = "") {
+  el("customStatus").className = kind;
+  el("customStatus").textContent = message;
+}
+
+function explainPlanError(error) {
+  const message = String(error?.message || "");
+  if (message.startsWith("Plan JSON must be")) return "Plan JSON is larger than 16 KiB.";
+  if (message.startsWith("Duplicate key")) return "Object keys must be unique.";
+  if (error instanceof SyntaxError) return "Enter one valid JSON object.";
+  if (error instanceof RangeError) return "Use 1–12 jobs, a positive safe-integer slot count, and non-empty roots.";
+  return "The plan failed strict validation. Check its fields, IDs, nesting and policy.";
+}
+
+function renderComparison() {
+  const table = el("customComparison");
+  const body = el("customComparisonBody");
+  if (mode !== "custom") {
+    table.hidden = true;
+    body.replaceChildren();
+    return;
+  }
+  body.replaceChildren();
+  for (const policy of ["any", "fifo", "child-first"]) {
+    const compared = policy === input.policy ? result : analyze({ ...input, policy });
+    const row = document.createElement("tr");
+    const policyCell = document.createElement("td");
+    policyCell.textContent = policy;
+    const resultCell = document.createElement("td");
+    resultCell.className = compared.verdict;
+    resultCell.textContent = compared.verdict;
+    const guaranteeCell = document.createElement("td");
+    guaranteeCell.textContent = `${compared.minimumSlots}+ slots`;
+    row.append(policyCell, resultCell, guaranteeCell);
+    body.append(row);
+  }
+  table.hidden = false;
+}
+
+function configureInput(next, nextMode) {
+  pause();
+  input = next;
+  mode = nextMode;
   result = analyze(input);
-  el("capacity").value = slots;
-  el("minus").disabled = slots === 1;
-  el("plus").disabled = slots === 5;
+  const custom = mode === "custom";
+  el("policy").value = input.policy;
+  el("policy").disabled = custom;
+  el("capacity").textContent = String(input.slots);
+  el("capacity").title = String(input.slots);
+  el("capacity").setAttribute("aria-label", `${input.slots} worker slots`);
+  el("minus").disabled = custom || input.slots === 1;
+  el("plus").disabled = custom || input.slots === 5;
   el("policyNote").textContent = policyNotes[input.policy];
-  el("verdict").textContent = el("verdict").className = result.verdict;
+  el("verdict").textContent = result.verdict;
+  el("verdict").className = result.verdict;
   el("why").textContent = verdicts[result.verdict];
-  el("minimum").innerHTML = `Guaranteed at <strong>${result.minimumSlots}+ slots</strong>`;
+  const minimum = document.createElement("strong");
+  minimum.textContent = `${result.minimumSlots}+ slots`;
+  el("minimum").replaceChildren(document.createTextNode("Guaranteed at "), minimum);
+  renderComparison();
   selectTrace(result.stall ? "stall" : "finish");
+}
+
+function configurePreset(index, slots = presetSlots[index]) {
+  lastPresetIndex = index;
+  configureInput({ slots, roots: plans[index], policy: el("policy").value }, "preset");
+  setCustomStatus("Preset replay active. Paste a plan and analyze it to switch to a custom replay.");
+}
+
+function analyzeCustom() {
+  try {
+    const plan = parseCustomPlan(el("customPlan").value);
+    customInput = plan;
+    el("example").value = "custom";
+    el("customPlan").setAttribute("aria-invalid", "false");
+    configureInput(plan, "custom");
+    setCustomStatus(`Loaded ${countJobs(plan.roots)} job${countJobs(plan.roots) === 1 ? "" : "s"} locally. The replay below uses this plan's ${plan.slots} slot${plan.slots === 1 ? "" : "s"} and ${plan.policy} policy.`, "success");
+  } catch (error) {
+    el("customPlan").setAttribute("aria-invalid", "true");
+    setCustomStatus(`Not loaded: ${explainPlanError(error)} Current replay is unchanged.`, "invalid");
+  }
+}
+
+function loadSelectedPreset() {
+  const index = mode === "preset" ? el("example").selectedIndex : lastPresetIndex;
+  const slots = mode === "preset" ? input.slots : presetSlots[index];
+  const policy = mode === "preset" ? input.policy : el("policy").value;
+  el("customPlan").value = JSON.stringify({ slots, policy, roots: plans[index] }, null, 2);
+  el("customPlan").setAttribute("aria-invalid", "false");
+  setCustomStatus("Preset copied into the editor. Select Analyze pasted plan to run it as a custom plan.");
 }
 
 function selectTrace(name) {
@@ -369,31 +563,65 @@ function selectTrace(name) {
   }
   frames = replay(input, result[name]);
   // Assign each job the first available worker, preserving held positions across steps.
-  let workers = Array(input.slots).fill(null);
+  let workers = Array(Math.min(input.slots, MAX_VISIBLE_SLOTS)).fill(null);
   el("rail").replaceChildren();
   frames.forEach((frame, index) => {
-    if (frame.started) workers[workers.indexOf(null)] = frame.started;
+    if (frame.started) {
+      const free = workers.indexOf(null);
+      if (free >= 0) workers[free] = frame.started;
+    }
     workers = workers.map(id => frame.held.includes(id) ? id : null);
     frame.workers = workers.slice();
     const button = document.createElement("button");
-    button.textContent = frame.started || "0";
+    button.textContent = String(index);
     button.ariaLabel = index ? `Step ${index}, start ${frame.started}` : "Initial state";
+    button.title = index ? `Step ${index}: start ${frame.started}` : "Initial state";
     button.onclick = () => seek(index);
     el("rail").append(button);
   });
+  el("traceOutput").textContent = `${name === "finish" ? "Finish" : "Stall"} trace: ${result[name].length ? result[name].join(" → ") : "no dispatches"}`;
   show(frames.length - 1);
 }
 
 function drawPlan(frame) {
+  const graph = el("graph");
+  const fallback = el("graphFallback");
+  if (mode === "custom") {
+    graph.setAttribute("hidden", "");
+    graph.setAttribute("aria-hidden", "true");
+    fallback.hidden = false;
+    const tree = el("dependencyTree");
+    tree.replaceChildren();
+    const append = (nodes, parent, depth = 0) => {
+      for (const node of nodes) {
+        const status = ["ready", "held", "done"].find(key => frame[key].includes(node.id)) || "pending";
+        const item = document.createElement("li");
+        item.className = status;
+        item.setAttribute("aria-level", String(depth + 1));
+        item.style.paddingInlineStart = `${Math.min(depth, 3) * 12}px`;
+        const label = document.createElement("span");
+        label.textContent = `${depth ? "↳ ".repeat(Math.min(depth, 3)) : ""}${node.id} · ${status}`;
+        item.append(label);
+        parent.append(item);
+        if (node.children.length) append(node.children, parent, depth + 1);
+      }
+    };
+    append(input.roots, tree);
+    return;
+  }
+  graph.removeAttribute("hidden");
+  graph.removeAttribute("aria-hidden");
   const levels = [input.roots];
   while (levels.at(-1).some(node => node.children.length)) {
     levels.push(levels.at(-1).flatMap(node => node.children));
   }
   const points = new Map();
+  const denominator = Math.max(1, levels.length - 1);
   levels.forEach((level, row) => level.forEach((node, col) => {
-    points.set(node, [340 * (col + 0.5) / level.length, 24 + 132 * row / (levels.length - 1)]);
+    points.set(node, [340 * (col + 0.5) / level.length, 24 + 132 * row / denominator]);
   }));
-  const edges = [], nodes = [], descriptions = [];
+  const descriptions = [];
+  graph.replaceChildren();
   for (const [node, [x, y]] of points) {
     const { id, children } = node;
     const status = ["ready", "held", "done"].find(key => frame[key].includes(id)) || "pending";
@@ -401,13 +629,26 @@ function drawPlan(frame) {
     for (const child of children) {
       const [cx, cy] = points.get(child);
       const mid = (y + cy) / 2;
-      edges.push(`<path d="M${x} ${y} C${x} ${mid} ${cx} ${mid} ${cx} ${cy}"/>`);
+      const edge = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      edge.setAttribute("d", `M${x} ${y} C${x} ${mid} ${cx} ${mid} ${cx} ${cy}`);
+      graph.append(edge);
     }
-    nodes.push(`<g class="${status} ${id === frame.started ? "latest" : ""}" transform="translate(${x} ${y})">
-      <rect x="-24" y="-19" width="48" height="38" rx="11"/><text y="7">${id}</text></g>`);
+    const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    group.setAttribute("class", `${status} ${id === frame.started ? "latest" : ""}`);
+    group.setAttribute("transform", `translate(${x} ${y})`);
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", "-24");
+    rect.setAttribute("y", "-19");
+    rect.setAttribute("width", "48");
+    rect.setAttribute("height", "38");
+    rect.setAttribute("rx", "11");
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("y", "7");
+    text.textContent = id;
+    group.append(rect, text);
+    graph.append(group);
   }
-  el("graph").innerHTML = [...edges, ...nodes].join("");
-  el("graph").setAttribute("aria-label", descriptions.join(". "));
+  graph.setAttribute("aria-label", descriptions.join(". "));
 }
 
 function show(index) {
@@ -416,11 +657,31 @@ function show(index) {
   const last = step === frames.length - 1;
   if (last) pause();
   drawPlan(frame);
-  el("poolTitle").textContent = `Worker pool · ${frame.held.length} of ${input.slots} held`;
-  el("slots").innerHTML = frame.workers.map((id, i) =>
-    `<div class="slot ${id ? "held" : ""}">Slot 0${i + 1}<strong>${id ? id + " · held" : "Free"}</strong></div>`
-  ).join("");
-  el("queue").innerHTML = frame.ready.map(id => `<span>${id}</span>`).join("") || "Empty";
+  const shownSlots = Math.min(input.slots, MAX_VISIBLE_SLOTS);
+  const suffix = input.slots > shownSlots ? ` · showing ${shownSlots}` : "";
+  el("poolTitle").textContent = `Worker pool · ${frame.held.length} of ${input.slots} held${suffix}`;
+  const slots = el("slots");
+  slots.replaceChildren();
+  frame.workers.forEach((id, i) => {
+    const slot = document.createElement("div");
+    slot.className = `slot ${id ? "held" : ""}`;
+    const name = document.createTextNode(`Slot ${i + 1}`);
+    const value = document.createElement("strong");
+    value.textContent = id ? `${id} · held` : "Free";
+    slot.append(name, value);
+    slots.append(slot);
+  });
+  const queue = el("queue");
+  queue.replaceChildren();
+  if (!frame.ready.length) {
+    queue.textContent = "Empty";
+  } else {
+    frame.ready.forEach(id => {
+      const item = document.createElement("span");
+      item.textContent = id;
+      queue.append(item);
+    });
+  }
   const previous = frames[index - 1];
   const finished = previous ? frame.done.filter(id => !previous.done.includes(id)) : [];
   let caption = !step ? "The roots are ready. Every worker is free." :
@@ -458,11 +719,26 @@ el("back").onclick = () => seek(step - 1);
 el("next").onclick = () => seek(step + 1);
 el("stall").onclick = () => selectTrace("stall");
 el("finish").onclick = () => selectTrace("finish");
-el("example").onchange = () => configure(el("example").selectedIndex ? 3 : 2);
-el("policy").onchange = () => configure(input.slots);
-el("minus").onclick = () => configure(input.slots - 1);
-el("plus").onclick = () => configure(input.slots + 1);
-el("example").onchange();
+el("analyzeCustom").onclick = analyzeCustom;
+el("loadPreset").onclick = loadSelectedPreset;
+el("example").onchange = () => {
+  if (el("example").value === "custom") {
+    el("customEditor").open = true;
+    if (customInput) {
+      configureInput(customInput, "custom");
+      setCustomStatus(`Loaded ${countJobs(customInput.roots)} job${countJobs(customInput.roots) === 1 ? "" : "s"} locally.`, "success");
+    } else {
+      el("example").selectedIndex = lastPresetIndex;
+      setCustomStatus("Paste a plan and select Analyze pasted plan before choosing the custom replay.");
+    }
+    return;
+  }
+  configurePreset(el("example").selectedIndex);
+};
+el("policy").onchange = () => configureInput({ ...input, policy: el("policy").value }, "preset");
+el("minus").onclick = () => configurePreset(el("example").selectedIndex, input.slots - 1);
+el("plus").onclick = () => configurePreset(el("example").selectedIndex, input.slots + 1);
+configurePreset(0);
 </script>
 </body>
 </html>

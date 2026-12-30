@@ -6,6 +6,8 @@
 
 ![Seatlock replay of a nested agent workflow](preview.png)
 
+The browser replay also has **Analyze a local plan**. Paste one plan JSON object and choose **Analyze pasted plan** to inspect its result, policy comparison and finish/stall traces without uploading or saving it. Custom plans use the `slots` and `policy` in the pasted object; the preset controls remain available for the three shipped examples. The editor applies the same 16 KiB, unique-key, 1–12-job and identifier checks as `plan.mjs`.
+
 ## Test a plan without installing packages
 
 Use Node 22 from the repository root.
@@ -24,6 +26,12 @@ In [the example](example.json), A and B are reviewers. Lowercase a and b are the
 | Children first | Safe | A → a → B → b finishes. | 2 |
 
 Safe means all permitted schedules finish. Blocked means none finish. Fragile means both outcomes are possible. In each case the guarantee depends on the [worker contract](knowledge/playbook.md). A job takes one slot, queues its children together, and waits for all of them. A leaf finishes immediately. Before the next dispatch, release all slots whose work is complete. The model assumes a finite batch and no idle time when work can start.
+
+### Immediate-child dispatch and proof scope
+
+Dispatching a job makes **only its immediate `children`** eligible; a grandchild cannot skip its parent. The parent keeps its slot while its descendants run and releases it after its last child completes, before the next dispatch. This is the worker contract being replayed, not a universal agent-runtime rule. Shared children, retries, cancellations, timeouts, new arrivals, and parents that release early are outside the model.
+
+The solver tests exhaustively enumerate ordered forests through six jobs under all three queue policies and capacities, plus explicit 12-job boundaries. That evidence covers this finite scheduling model only. A Knolo receipt proves the integrity of the recorded image and retrieval; it does not prove a custom plan, a production worker implementation, or the solver's general correctness.
 
 To check your own batch, replace the roots in the example. Give each job a unique ID of 1–24 characters starting with an ASCII letter, followed by letters, digits, underscores or hyphens. Use optional nested `children` arrays, 1–12 jobs total, a positive safe integer for `slots`, and `any`, `fifo` or `child-first` for `policy`. Supply one UTF-8 JSON object up to 16 KiB with unique keys. Keep stdout private if job names are sensitive. The calculation runs locally.
 
